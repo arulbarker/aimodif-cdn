@@ -16,11 +16,11 @@
                 class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-orange-500"
                 data-i18n-placeholder="login.email-ph" placeholder="email@kamu.com">
             <button id="login-btn" class="btn-primary w-full rounded-lg py-3 font-semibold text-sm" data-i18n="login.btn">Masuk</button>
-            <p id="login-loading" class="text-gray-400 text-xs mt-3 hidden"><i class="fas fa-circle-notch fa-spin mr-1"></i><span data-i18n="login.checking">Memeriksa...</span></p>
-            <p id="login-error" class="text-red-500 text-xs mt-3 hidden"></p>
+            <p id="login-loading" class="text-gray-500 text-xs mt-3 hidden"><i class="fas fa-circle-notch fa-spin mr-1"></i><span data-i18n="login.checking">Memeriksa...</span></p>
+            <p id="login-error" class="text-red-600 text-xs mt-3 hidden"></p>
             <p id="login-storage-warn" class="warn-box text-xs text-left mt-3 hidden" data-i18n="login.storage-blocked"></p>
             <div class="border-t border-gray-100 mt-6 pt-4">
-                <p class="text-xs text-gray-400 mb-2" data-i18n="login.no-license">Belum punya lisensi?</p>
+                <p class="text-xs text-gray-500 mb-2" data-i18n="login.no-license">Belum punya lisensi?</p>
                 <a id="buy-link" href="#" target="_blank" rel="noopener" class="text-sm font-semibold brand-gradient-text" data-i18n="login.buy">Beli di Lynk.id</a>
             </div>
             <a id="wa-admin-login" href="#" target="_blank" rel="noopener" class="mt-4 inline-flex items-center justify-center gap-2 text-xs font-medium text-green-600 hover:text-green-700 min-h-[36px]"><i class="fab fa-whatsapp text-base"></i><span data-i18n="login.wa">Butuh bantuan? Chat Admin</span></a>
@@ -46,7 +46,7 @@
                         </div>
                         <button id="nav-hide" class="lg:hidden w-9 h-9 rounded-lg text-slate-400 hover:text-white" data-i18n-title="btn.close"><i class="fas fa-xmark"></i></button>
                     </div>
-                    <p id="user-name" class="text-xs text-slate-500 mt-2 truncate"></p>
+                    <p id="user-name" class="text-xs text-slate-400 mt-2 truncate"></p>
                 </div>
                 <nav class="sidebar-nav p-3 space-y-1">
                     <button class="main-tab-btn active" data-tab="cepat"><i class="fas fa-bolt"></i><span data-i18n="nav.cepat">Cepat</span></button>
@@ -64,14 +64,14 @@
                 </nav>
                 <div class="px-3 pt-3 grid grid-cols-2 gap-2">
                     <button id="help-btn-nav" class="flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs min-h-[40px]"><i class="fas fa-circle-question"></i><span data-i18n="nav.help">Panduan</span></button>
-                    <a id="wa-admin-nav" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-medium min-h-[40px]"><i class="fab fa-whatsapp text-sm"></i><span data-i18n="nav.wa">Chat Admin</span></a>
+                    <a id="wa-admin-nav" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 rounded-lg bg-green-700 hover:bg-green-600 text-white text-xs font-medium min-h-[40px]"><i class="fab fa-whatsapp text-sm"></i><span data-i18n="nav.wa">Chat Admin</span></a>
                 </div>
                 <div class="p-3 border-t border-slate-800 mt-3 flex items-center justify-between gap-2">
                     <div class="flex gap-1">
                         <button class="lang-btn" data-lang="id">ID</button>
                         <button class="lang-btn" data-lang="en">EN</button>
                     </div>
-                    <button id="logout-btn" class="text-slate-500 hover:text-white text-xs min-h-[32px]" data-i18n="nav.logout">Keluar</button>
+                    <button id="logout-btn" class="text-slate-400 hover:text-white text-xs min-h-[32px]" data-i18n="nav.logout">Keluar</button>
                 </div>
             </aside>
 
@@ -89,7 +89,7 @@
                     <!-- ===== TAB: GARASI ===== -->
                     <div id="content-garasi" class="main-content-panel hidden">
                         <h2 class="text-lg font-bold text-gray-800 mb-1" data-i18n="gr.title">Garasi Saya</h2>
-                        <p class="text-sm text-gray-500 mb-4" data-i18n="gr.subtitle">Daftarkan kendaraanmu sekali, lalu pakai di semua studio tanpa upload ulang.</p>
+                        <p class="text-sm text-gray-600 mb-4" data-i18n="gr.subtitle">Daftarkan kendaraanmu sekali, lalu pakai di semua studio tanpa upload ulang.</p>
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                             <div class="lg:col-span-1 space-y-6 lg:sticky lg:top-6">
                                 <div class="card">
@@ -99,8 +99,8 @@
                                         <input id="gr-files" type="file" accept="image/*,.heic" multiple data-i18n-aria="gr.upload-ph">
                                     </div>
                                     <div class="flex items-center justify-between mt-2">
-                                        <span id="gr-count" class="text-xs text-gray-400">0/4</span>
-                                        <button id="gr-clear" class="text-xs text-red-500 hidden" data-i18n="btn.clear-photos">Hapus foto</button>
+                                        <span id="gr-count" class="text-xs text-gray-500">0/4</span>
+                                        <button id="gr-clear" class="text-xs text-red-600 hidden" data-i18n="btn.clear-photos">Hapus foto</button>
                                     </div>
                                 </div>
                                 <div class="card">
@@ -121,10 +121,10 @@
                                 <div class="card">
                                     <div class="flex items-center justify-between mb-3">
                                         <h3 class="font-semibold text-gray-800" data-i18n="gr.list-title">Kendaraan Tersimpan</h3>
-                                        <span id="gr-list-count" class="text-xs text-gray-400">0/6</span>
+                                        <span id="gr-list-count" class="text-xs text-gray-500">0/6</span>
                                     </div>
                                     <div id="gr-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <p id="gr-empty" class="text-sm text-gray-400 col-span-full" data-i18n="gr.list-empty">Belum ada kendaraan. Upload foto di kiri lalu simpan.</p>
+                                        <p id="gr-empty" class="text-sm text-gray-500 col-span-full" data-i18n="gr.list-empty">Belum ada kendaraan. Upload foto di kiri lalu simpan.</p>
                                     </div>
                                 </div>
                                 <div class="tips-box">
@@ -148,22 +148,22 @@
                     <!-- ===== TAB: HASIL TERSIMPAN ===== -->
                     <div id="content-tersimpan" class="main-content-panel hidden">
                         <h2 class="text-lg font-bold text-gray-800 mb-1" data-i18n="rs.title">Hasil Tersimpan</h2>
-                        <p class="text-sm text-gray-500 mb-4" data-i18n="rs.subtitle">Hasil generate yang kamu simpan. Tersimpan di perangkat ini, maksimal 20 foto.</p>
+                        <p class="text-sm text-gray-600 mb-4" data-i18n="rs.subtitle">Hasil generate yang kamu simpan. Tersimpan di perangkat ini, maksimal 20 foto.</p>
                         <div class="card mb-4">
                             <div class="flex items-center justify-between mb-1">
                                 <h3 class="font-semibold text-gray-800"><i class="fas fa-clock-rotate-left mr-1 text-orange-500"></i><span data-i18n="rs.hist-title">Hasil Terakhir</span></h3>
-                                <span id="rs-hist-count" class="text-xs text-gray-400">0/10</span>
+                                <span id="rs-hist-count" class="text-xs text-gray-500">0/10</span>
                             </div>
                             <p class="text-xs text-gray-500 mb-3" data-i18n="rs.hist-sub"></p>
-                            <p id="rs-hist-empty" class="text-sm text-gray-400 text-center py-6" data-i18n="rs.hist-empty"></p>
+                            <p id="rs-hist-empty" class="text-sm text-gray-500 text-center py-6" data-i18n="rs.hist-empty"></p>
                             <div id="rs-hist-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
                         </div>
                         <div class="card">
                             <div class="flex items-center justify-between mb-3">
                                 <h3 class="font-semibold text-gray-800" data-i18n="rs.list-title">Koleksi</h3>
-                                <span id="rs-count" class="text-xs text-gray-400">0/10</span>
+                                <span id="rs-count" class="text-xs text-gray-500">0/10</span>
                             </div>
-                            <div id="rs-empty" class="text-center py-12 text-gray-400">
+                            <div id="rs-empty" class="text-center py-12 text-gray-500">
                                 <i class="fas fa-bookmark text-4xl mb-3"></i>
                                 <p class="text-sm" data-i18n="rs.empty">Belum ada hasil tersimpan. Klik ikon simpan di kartu hasil studio.</p>
                             </div>
@@ -182,7 +182,7 @@
                     <!-- ===== TAB: KONSULTAN MODIF ===== -->
                     <div id="content-konsultan" class="main-content-panel hidden">
                         <h2 class="text-lg font-bold text-gray-800 mb-1" data-i18n="ks.title">Konsultan Modif AI</h2>
-                        <p class="text-sm text-gray-500 mb-4" data-i18n="ks.subtitle">AI menganalisis kendaraanmu lalu menyarankan 5 konsep modifikasi lengkap dengan daftar part. Satu klik untuk langsung dirender.</p>
+                        <p class="text-sm text-gray-600 mb-4" data-i18n="ks.subtitle">AI menganalisis kendaraanmu lalu menyarankan 5 konsep modifikasi lengkap dengan daftar part. Satu klik untuk langsung dirender.</p>
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                             <div class="lg:col-span-1 space-y-6 lg:sticky lg:top-6">
                                 <div id="ks-vehicle-host"></div>
@@ -211,13 +211,13 @@
                             <div class="lg:col-span-2 space-y-6">
                                 <div class="card">
                                     <h3 class="font-semibold text-gray-800 mb-3" data-i18n="ks.result-title">Konsep Rekomendasi</h3>
-                                    <div id="ks-empty" class="text-center py-10 text-gray-400">
+                                    <div id="ks-empty" class="text-center py-10 text-gray-500">
                                         <i class="fas fa-clipboard-list text-4xl mb-3"></i>
                                         <p class="text-sm" data-i18n="ks.empty">Pilih kendaraan &amp; tujuan, lalu minta saran konsep.</p>
                                     </div>
                                     <div id="ks-loading" class="hidden text-center py-10 text-orange-500">
                                         <i class="fas fa-circle-notch fa-spin text-3xl"></i>
-                                        <p class="text-xs mt-2 text-gray-400" data-i18n="ks.analyzing">Menganalisis kendaraan...</p>
+                                        <p class="text-xs mt-2 text-gray-500" data-i18n="ks.analyzing">Menganalisis kendaraan...</p>
                                     </div>
                                     <div id="ks-results" class="grid grid-cols-1 gap-3 hidden"></div>
                                 </div>

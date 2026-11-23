@@ -1228,7 +1228,7 @@
                     const active = await window.getActiveVehicle();
                     listCount.textContent = `${list.length}/${GR_MAX_VEHICLES}`;
                     if (!list.length) {
-                        listEl.innerHTML = `<p id="gr-empty" class="text-sm text-gray-400 col-span-full" data-i18n="gr.list-empty"></p>`;
+                        listEl.innerHTML = `<p id="gr-empty" class="text-sm text-gray-500 col-span-full" data-i18n="gr.list-empty"></p>`;
                     } else {
                         listEl.innerHTML = list.map(v => {
                             const isActive = active && v.id === active.id;
@@ -1236,12 +1236,12 @@
                                 <img src="data:image/jpeg;base64,${v.photos[0]}" alt="">
                                 <div class="min-w-0 flex-1">
                                     <p class="font-semibold text-sm text-gray-800 truncate">${window.escHtml(v.name)}</p>
-                                    <p class="text-xs text-gray-400"><span class="badge-type" data-i18n-dyn>${window.VEHICLE_TYPE_LABEL[v.type] || 'Mobil'}</span> &middot; ${v.photos.length} <span data-i18n="gr.photos"></span></p>
-                                    ${v.notes ? `<p class="text-[11px] text-gray-400 truncate">${window.escHtml(v.notes)}</p>` : ''}
+                                    <p class="text-xs text-gray-500"><span class="badge-type" data-i18n-dyn>${window.VEHICLE_TYPE_LABEL[v.type] || 'Mobil'}</span> &middot; ${v.photos.length} <span data-i18n="gr.photos"></span></p>
+                                    ${v.notes ? `<p class="text-[11px] text-gray-500 truncate">${window.escHtml(v.notes)}</p>` : ''}
                                 </div>
                                 <div class="flex flex-col gap-1">
                                     <button class="text-xs font-semibold rounded-lg px-2.5 py-1.5 ${isActive ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-700'}" data-action="select" data-id="${v.id}" style="min-height:44px;"><span data-i18n="${isActive ? 'btn.active' : 'btn.use'}"></span></button>
-                                    <button class="text-xs text-red-500 rounded-lg px-2.5 py-1.5" data-action="delete" data-id="${v.id}" style="min-height:44px;min-width:44px;" data-i18n-title="btn.delete"><i class="fas fa-trash"></i></button>
+                                    <button class="text-xs text-red-600 rounded-lg px-2.5 py-1.5" data-action="delete" data-id="${v.id}" style="min-height:44px;min-width:44px;" data-i18n-title="btn.delete"><i class="fas fa-trash"></i></button>
                                 </div>
                             </div>`;
                         }).join('');
@@ -1285,8 +1285,8 @@
                                 <input type="file" accept="image/*,.heic" data-i18n-aria="st.upload-ph">
                             </div>
                             <div class="flex items-center justify-between mt-2 mb-3">
-                                <span class="text-xs text-gray-400" data-i18n="st.type"></span>
-                                <button class="text-xs text-red-500 hidden" data-rm data-i18n="btn.clear-photos"></button>
+                                <span class="text-xs text-gray-500" data-i18n="st.type"></span>
+                                <button class="text-xs text-red-600 hidden" data-rm data-i18n="btn.clear-photos"></button>
                             </div>
                             <div class="grid grid-cols-2 gap-2" data-type-group>
                                 <button type="button" class="option-btn selected" data-val="car"><i class="fas fa-car mr-1"></i>Mobil</button>
@@ -1366,9 +1366,9 @@
                         strip.innerHTML = `<div class="vehicle-card active">
                             <img src="data:image/jpeg;base64,${v.photos[0]}" alt="">
                             <div class="min-w-0 flex-1">
-                                <p class="text-[10px] uppercase tracking-wide text-gray-400" data-i18n="st.active-vehicle"></p>
+                                <p class="text-[10px] uppercase tracking-wide text-gray-500" data-i18n="st.active-vehicle"></p>
                                 <p class="font-semibold text-sm text-gray-800 truncate">${window.escHtml(v.name)}</p>
-                                <p class="text-xs text-gray-400"><span class="badge-type" data-i18n-dyn>${window.VEHICLE_TYPE_LABEL[v.type] || 'Mobil'}</span> &middot; ${v.photos.length} <span data-i18n="gr.photos"></span></p>
+                                <p class="text-xs text-gray-500"><span class="badge-type" data-i18n-dyn>${window.VEHICLE_TYPE_LABEL[v.type] || 'Mobil'}</span> &middot; ${v.photos.length} <span data-i18n="gr.photos"></span></p>
                             </div>
                         </div>
                         ${list.length > 1 ? `<select class="ams-select w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm mt-2 bg-white" data-vsel>
@@ -1827,8 +1827,8 @@
                         let h = '';
                         for (const s of cfg.steps) {
                             h += `<div class="card">${stepHead(s.titleKey)}`;
-                            if (s.hintKey) h += `<p class="text-xs text-gray-400 mb-2" data-i18n="${s.hintKey}"></p>`;
-                            if (s.selectAll) h += `<div class="flex gap-3 mb-2"><button type="button" class="text-xs font-semibold text-orange-600 min-h-[44px] px-2" data-sel-all="${s.key}" data-i18n="st.sel-all"></button><button type="button" class="text-xs font-semibold text-slate-500 min-h-[44px] px-2" data-sel-none="${s.key}" data-i18n="st.sel-none"></button></div>`;
+                            if (s.hintKey) h += `<p class="text-xs text-gray-500 mb-2" data-i18n="${s.hintKey}"></p>`;
+                            if (s.selectAll) h += `<div class="flex gap-3 mb-2"><button type="button" class="text-xs font-semibold text-orange-700 min-h-[44px] px-2" data-sel-all="${s.key}" data-i18n="st.sel-all"></button><button type="button" class="text-xs font-semibold text-slate-500 min-h-[44px] px-2" data-sel-none="${s.key}" data-i18n="st.sel-none"></button></div>`;
                             if (s.type === 'typed') h += typedGroup(`data-group="${s.key}" data-multi="${s.multi ? 1 : 0}" data-typed="1"`, s.byType, { multi: s.multi, cols: s.cols, random: s.random, keep: s.keep });
                             else h += chipGroup(`data-group="${s.key}" data-multi="${s.multi ? 1 : 0}"`, s.options, { random: s.random, multi: s.multi, cols: s.cols });
                             if (s.customInput) h += `<input id="${p}-${s.key}-custom" data-i18n-aria="${s.customInput.labelKey || s.titleKey}" type="text" maxlength="80" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm mt-2" data-i18n-placeholder="${s.customInput.phKey}">`;
@@ -1837,7 +1837,7 @@
                         return h;
                     },
                     refs: () => cfg.refs ? `<div class="card">${stepHead('st.refs-title')}
-                        <p class="text-xs text-gray-400 mb-2" data-i18n="st.refs-hint"></p>
+                        <p class="text-xs text-gray-500 mb-2" data-i18n="st.refs-hint"></p>
                         <div id="${p}-refs" class="grid grid-cols-3 gap-2"></div>
                         <button type="button" id="${p}-ref-add" class="btn-secondary w-full rounded-lg py-2.5 text-xs font-semibold mt-2"><i class="fas fa-plus mr-1"></i><span data-i18n="st.ref-add"></span></button>
                         <input id="${p}-ref-file" type="file" accept="image/*,.heic" class="hidden" data-i18n-aria="st.ref-add">
@@ -1881,7 +1881,7 @@
 
                 host.innerHTML = `
                     <h2 class="text-lg font-bold text-gray-800 mb-1" data-i18n="${cfg.prefix}.title"></h2>
-                    <p class="text-sm text-gray-500 mb-4" data-i18n="${cfg.prefix}.subtitle"></p>
+                    <p class="text-sm text-gray-600 mb-4" data-i18n="${cfg.prefix}.subtitle"></p>
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                         <div class="lg:col-span-1 space-y-6">
                             <div id="${p}-picker"></div>
@@ -1895,7 +1895,7 @@
                                     <h3 class="font-semibold text-gray-800" data-i18n="st.results"></h3>
                                     <button id="${p}-dl-all" class="btn-secondary rounded-lg px-3 py-2 text-xs font-semibold hidden"><i class="fas fa-download mr-1"></i><span data-i18n="st.dl-all"></span></button>
                                 </div>
-                                <div id="${p}-empty" class="text-center py-12 text-gray-400">
+                                <div id="${p}-empty" class="text-center py-12 text-gray-500">
                                     <i class="fas fa-${cfg.icon || 'image'} text-4xl mb-3"></i>
                                     <p class="text-sm" data-i18n="st.empty"></p>
                                 </div>
@@ -2077,7 +2077,7 @@
                 }
 
                 // --- kartu hasil ---
-                const spinnerCard = (index, cap) => `<div id="${p}-card-${index}" class="result-card"><span class="image-counter">#${index}</span><div class="spin-box"><i class="fas fa-circle-notch fa-spin text-2xl"></i><span data-i18n="st.generating"></span>${cap ? `<span class="text-slate-400" data-i18n-dyn>${window.escHtml(cap)}</span>` : ''}</div></div>`;
+                const spinnerCard = (index, cap) => `<div id="${p}-card-${index}" class="result-card"><span class="image-counter">#${index}</span><div class="spin-box"><i class="fas fa-circle-notch fa-spin text-2xl"></i><span data-i18n="st.generating"></span>${cap ? `<span class="text-slate-500" data-i18n-dyn>${window.escHtml(cap)}</span>` : ''}</div></div>`;
                 const cardInner = (index, r) => `
                     <span class="image-counter">#${index}</span>
                     <img src="data:image/png;base64,${r.b64}" alt="#${index}">
@@ -2096,7 +2096,7 @@
                     <div class="spin-box" style="color:#fca5a5;aspect-ratio:auto;min-height:180px;padding:1rem;">
                         <i class="fas fa-triangle-exclamation text-2xl"></i>
                         <span class="text-center" style="max-width:320px;">${window.escHtml(t(errKey))}</span>
-                        ${cap ? `<span class="text-slate-400" data-i18n-dyn>${window.escHtml(cap)}</span>` : ''}
+                        ${cap ? `<span class="text-slate-500" data-i18n-dyn>${window.escHtml(cap)}</span>` : ''}
                         <button type="button" class="btn-primary rounded-lg px-4 text-xs font-semibold mt-1" data-action="retry" data-index="${index - 1}" style="min-height:44px;"><i class="fas fa-rotate mr-1"></i><span data-i18n="st.regen"></span></button>
                         ${errKey === 'err.gen-canceled' ? '' : errKey !== 'err.gen-blocked' ? `<button type="button" class="text-xs text-slate-300 underline" data-open-guide style="min-height:36px;"><i class="fas fa-circle-question mr-1"></i><span data-i18n="btn.see-guide"></span></button>` : ''}
                     </div>`;
@@ -2699,8 +2699,14 @@
             });
 
             // ==================== VERSI + WHAT'S NEW + DEBUG PANEL ====================
-            window.APP_VERSION = '1.5.5';
+            window.APP_VERSION = '1.5.6';
             window.CHANGELOG = [
+                { version: '1.5.6', date: '24 Nov 2026', changes: [
+                    { id: 'Tulisan petunjuk, label, dan teks kecil yang tadinya abu pucat sekarang lebih gelap dan mudah dibaca, termasuk di HP saat layar terang di luar ruangan',
+                      en: 'Hints, labels, and small text that used to be pale gray are now darker and easier to read, including on phones in bright outdoor light' },
+                    { id: 'Tombol Chat Admin, tombol bahasa yang aktif, dan "Pilih semua" memakai warna yang lebih kontras',
+                      en: 'The Chat Admin button, the active language button, and "Select all" now use higher-contrast colors' }
+                ] },
                 { version: '1.5.5', date: '17 Nov 2026', changes: [
                     { id: 'Pakai keyboard: tombol Tab sekarang tetap di dalam jendela yang sedang terbuka (Panduan, konfirmasi, bandingkan) dan fokus kembali ke tombol asal saat jendela ditutup',
                       en: 'Keyboard users: the Tab key now stays inside the open window (Guide, confirmations, compare) and focus returns to the original button when it closes' }
@@ -2883,13 +2889,13 @@
                     const lines = (rel.changes || []).map(c =>
                         `<li class="flex gap-2 text-sm text-gray-600 mb-1.5"><i class="fas fa-check text-orange-500 mt-1" style="font-size:.7rem;"></i><span>${window.escHtml(c[lang] || c.id)}</span></li>`
                     ).join('');
-                    return `<div class="mb-4"><div class="flex items-center gap-2 mb-2"><span class="text-sm font-bold text-white px-2 py-0.5 rounded-full brand-gradient">v${window.escHtml(rel.version)}</span><span class="text-xs text-gray-400">${window.escHtml(rel.date)}</span></div><ul>${lines}</ul></div>`;
+                    return `<div class="mb-4"><div class="flex items-center gap-2 mb-2"><span class="text-sm font-bold text-white px-2 py-0.5 rounded-full brand-gradient">v${window.escHtml(rel.version)}</span><span class="text-xs text-gray-500">${window.escHtml(rel.date)}</span></div><ul>${lines}</ul></div>`;
                 }).join('') || `<p class="text-sm text-gray-500">${window.escHtml(window.t('wn.empty'))}</p>`;
                 window.showUniversalModal(window.t('wn.title'), body);
             }
             function showDebugPanel() {
-                const rows = (window.__debugLog || []).slice().reverse().map(l => `<div class="text-[11px] text-gray-600 border-b border-gray-100 py-1"><span class="text-gray-400">${l.t}</span> <b>${window.escHtml(l.tag)}</b>: ${window.escHtml(l.msg)}</div>`).join('') || '<p class="text-xs text-gray-400">Log kosong.</p>';
-                window.showUniversalModal('Debug v' + window.APP_VERSION, `<p class="text-[11px] text-gray-400 mb-2">${window.escHtml(navigator.userAgent)}</p>${rows}`);
+                const rows = (window.__debugLog || []).slice().reverse().map(l => `<div class="text-[11px] text-gray-600 border-b border-gray-100 py-1"><span class="text-gray-500">${l.t}</span> <b>${window.escHtml(l.tag)}</b>: ${window.escHtml(l.msg)}</div>`).join('') || '<p class="text-xs text-gray-500">Log kosong.</p>';
+                window.showUniversalModal('Debug v' + window.APP_VERSION, `<p class="text-[11px] text-gray-500 mb-2">${window.escHtml(navigator.userAgent)}</p>${rows}`);
             }
             (function initVersionBadge() {
                 const badge = document.getElementById('version-badge');
