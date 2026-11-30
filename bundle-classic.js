@@ -255,6 +255,7 @@
                     'err.gen-network': 'Koneksi internet terputus / terlalu lambat. Cek sinyal lalu klik Ulangi di kartu yang gagal.',
                     'err.gen-partial': '{n} dari {m} hasil gagal. Klik Ulangi di kartu yang gagal.',
                     'err.storage': 'Penyimpanan perangkat penuh atau tidak tersedia (mode privat?). Hapus kendaraan / hasil lama atau download dulu.',
+                    'err.del-failed': 'Gagal menghapus. Muat ulang halaman, lalu coba lagi.',
                     'st.ratio-auto': 'Ikut foto',
                     'err.no-vehicle': 'Pilih kendaraan dari garasi atau upload foto dulu.',
                     'err.no-photo': 'Upload foto kendaraan dulu.',
@@ -508,6 +509,7 @@
                     'err.gen-network': 'Internet connection dropped / too slow. Check your signal, then tap Retry on the failed card.',
                     'err.gen-partial': '{n} of {m} results failed. Tap Retry on the failed cards.',
                     'err.storage': 'Device storage is full or unavailable (private mode?). Delete old vehicles / results or download first.',
+                    'err.del-failed': 'Could not delete. Reload the page, then try again.',
                     'st.ratio-auto': 'Same as photo',
                     'err.no-vehicle': 'Pick a vehicle from the garage or upload a photo first.',
                     'err.no-photo': 'Upload a vehicle photo first.',
@@ -1254,7 +1256,7 @@
                     if (btn.dataset.action === 'select') { window.setActiveVehicle(id); return; }
                     if (btn.dataset.action === 'delete') {
                         if (!(await window.uiConfirm(t('gr.del-confirm')))) return;
-                        await window.vehicleDB.remove(id);
+                        try { await window.vehicleDB.remove(id); } catch (err) { window.logDebug('gr-del', err); await window.uiNotify(t('err.del-failed')); return; }
                         if (localStorage.getItem('ams_active_vehicle') === String(id)) localStorage.removeItem('ams_active_vehicle');
                         document.dispatchEvent(new CustomEvent('ams-vehicles-changed'));
                     }
@@ -2559,7 +2561,7 @@
                     if (action === 'use') window.showContinueModal(r.b64, r.kind);
                     if (action === 'delete') {
                         if (!(await window.uiConfirm(t('rs.del-confirm')))) return;
-                        await window.resultDB.remove(r.id);
+                        try { await window.resultDB.remove(r.id); } catch (err) { window.logDebug('rs-del', err); await window.uiNotify(t('err.del-failed')); return; }
                         document.dispatchEvent(new CustomEvent('ams-results-changed'));
                     }
                 });
@@ -2608,7 +2610,7 @@
                     }
                     if (action === 'delete') {
                         if (!(await window.uiConfirm(t('rs.hist-del-confirm')))) return;
-                        await window.historyDB.remove(h.id);
+                        try { await window.historyDB.remove(h.id); } catch (err) { window.logDebug('hs-del', err); await window.uiNotify(t('err.del-failed')); return; }
                         document.dispatchEvent(new CustomEvent('ams-history-changed'));
                     }
                 });
@@ -2628,6 +2630,13 @@
                 { val: 'starts on a close-up detail (wheel / headlight) then pulls back to reveal the whole vehicle', label: 'Reveal dari Detail' },
                 { val: 'static cinematic shot with subtle light flicker and reflections moving on the body', label: 'Statis Sinematik' }
             ];
+            window.vpView = function (cache, idx) {
+                const txt = (cache && idx >= 0 && cache['vp' + idx]) || '';
+                return { show: !!txt, text: txt };
+            };
+            window.vpErrKey = function (e) {
+                return (e && e.code && e.code !== 'EMPTY') ? window.genErrorKey(e) : 'err.vp-failed';
+            };
             window.showVideoPromptModal = function ({ b64, kind, card }) {
                 const chips = VIDEO_MOTIONS.map((m, i) => `<button type="button" class="option-btn${i === 0 ? ' selected' : ''}" data-val="${window.escHtml(m.val)}" style="font-size:.75rem;">${m.label}</button>`).join('');
                 window.showUniversalModal(t('vp.title'), `
@@ -2644,25 +2653,33 @@
                 const loading = document.getElementById('vp-loading');
                 const genB = document.getElementById('vp-gen');
                 let motion = VIDEO_MOTIONS[0].val;
+                const store = card ? card.dataset : {};
+                const idxOf = (val) => VIDEO_MOTIONS.findIndex(m => m.val === val);
+                const showFor = (val) => {
+                    const v = window.vpView(store, idxOf(val));
+                    out.value = v.text;
+                    out.classList.toggle('hidden', !v.show); copyBtn.classList.toggle('hidden', !v.show);
+                };
+                showFor(motion);
                 motions.addEventListener('click', (e) => {
                     const b = e.target.closest('.option-btn'); if (!b) return;
                     motions.querySelectorAll('.option-btn').forEach(x => x.classList.remove('selected'));
                     b.classList.add('selected'); motion = b.dataset.val;
-                    const cached = card && card.dataset['vp' + VIDEO_MOTIONS.findIndex(m => m.val === motion)];
-                    if (cached) { out.value = cached; out.classList.remove('hidden'); copyBtn.classList.remove('hidden'); }
+                    showFor(motion);
                 });
                 genB.addEventListener('click', async () => {
+                    const asked = motion;
                     genB.disabled = true; loading.classList.remove('hidden');
                     try {
                         const prompt = `Look at the attached photo of a ${kind}. Write ONE image-to-video prompt in English for tools like Veo / Kling / Runway (5-8 second clip). ` +
-                            `Structure: (1) describe the ${kind} exactly as seen - color, finish, wheels, stance, modifications, environment and lighting, so the video keeps it identical; (2) camera motion: ${motion}; (3) mood and lighting continuity; (4) end with: "keep the vehicle exactly as in the image, no deformation, no text, no watermark". ` +
+                            `Structure: (1) describe the ${kind} exactly as seen - color, finish, wheels, stance, modifications, environment and lighting, so the video keeps it identical; (2) camera motion: ${asked}; (3) mood and lighting continuity; (4) end with: "keep the vehicle exactly as in the image, no deformation, no text, no watermark". ` +
                             `Output only the prompt text, 60-110 words, no headings, no quotes.`;
                         const txt = await genText(prompt, [b64]);
-                        out.value = txt; out.classList.remove('hidden'); copyBtn.classList.remove('hidden');
-                        if (card) card.dataset['vp' + VIDEO_MOTIONS.findIndex(m => m.val === motion)] = txt;
+                        store['vp' + idxOf(asked)] = txt;
+                        showFor(motion);
                     } catch (e) {
                         window.logDebug('vp', e);
-                        await window.uiNotify(t('err.vp-failed'));
+                        if (document.contains(out)) await window.uiNotifyGenError(window.vpErrKey(e));
                     }
                     loading.classList.add('hidden'); genB.disabled = false;
                 });
@@ -2699,8 +2716,16 @@
             });
 
             // ==================== VERSI + WHAT'S NEW + DEBUG PANEL ====================
-            window.APP_VERSION = '1.5.6';
+            window.APP_VERSION = '1.5.7';
             window.CHANGELOG = [
+                { version: '1.5.7', date: '1 Des 2026', changes: [
+                    { id: 'Prompt Video: saat ganti gerakan kamera, teks yang tampil selalu milik gerakan yang dipilih (dulu prompt gerakan sebelumnya masih tertinggal dan bisa tersalin). Prompt yang sudah pernah dibuat langsung muncul lagi saat dibuka ulang',
+                      en: 'Video Prompt: when you switch camera motion, the text shown always belongs to the selected motion (the previous motion\'s prompt used to stay on screen and could be copied by mistake). Prompts you already created reappear right away when reopened' },
+                    { id: 'Prompt Video gagal: pesannya sekarang menjelaskan penyebabnya (belum login Google, kuota habis, koneksi) dan ada tombol Lihat Panduan',
+                      en: 'Video Prompt failures now explain the cause (not signed in to Google, quota reached, connection) and include a See Guide button' },
+                    { id: 'Gagal menghapus kendaraan atau hasil sekarang memunculkan pesan, tidak lagi diam',
+                      en: 'A failed delete of a vehicle or result now shows a message instead of doing nothing' }
+                ] },
                 { version: '1.5.6', date: '24 Nov 2026', changes: [
                     { id: 'Tulisan petunjuk, label, dan teks kecil yang tadinya abu pucat sekarang lebih gelap dan mudah dibaca, termasuk di HP saat layar terang di luar ruangan',
                       en: 'Hints, labels, and small text that used to be pale gray are now darker and easier to read, including on phones in bright outdoor light' },
