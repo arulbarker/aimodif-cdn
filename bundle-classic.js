@@ -105,6 +105,7 @@
                     'gr.saved': 'Kendaraan tersimpan & jadi kendaraan aktif. Buka Modif Studio untuk mulai.',
                     'gr.del-confirm': 'Hapus kendaraan ini dari garasi?',
                     'gr.photos': 'foto',
+                    'gr.photo-rm': 'Hapus foto ini',
                     'err.gr-no-photo': 'Upload minimal 1 foto kendaraan dulu.',
                     'err.gr-no-name': 'Isi nama / tipe kendaraan dulu.',
                     'err.gr-limit': 'Maksimal 6 kendaraan. Hapus salah satu dulu.',
@@ -359,6 +360,7 @@
                     'gr.saved': 'Vehicle saved and set as active. Open Modif Studio to start.',
                     'gr.del-confirm': 'Remove this vehicle from the garage?',
                     'gr.photos': 'photos',
+                    'gr.photo-rm': 'Remove this photo',
                     'err.gr-no-photo': 'Upload at least 1 vehicle photo first.',
                     'err.gr-no-name': 'Fill in the vehicle name / model first.',
                     'err.gr-limit': 'Maximum 6 vehicles. Delete one first.',
@@ -1127,8 +1129,19 @@
                     document.dispatchEvent(new CustomEvent('ams-history-changed'));
                 } catch (e) { window.logDebug('hs-save', e); }
             };
-            window.saveResult = async function (rec) {
+            window.singleFlightBy = function (keyOf, fn) {
+                const running = new Map();
+                return function (...args) {
+                    const key = keyOf(...args);
+                    if (running.has(key)) return running.get(key);
+                    const p = Promise.resolve().then(() => fn.apply(this, args)).finally(() => running.delete(key));
+                    running.set(key, p);
+                    return p;
+                };
+            };
+            window.saveResult = window.singleFlightBy(rec => rec && rec.b64, async function (rec) {
                 const list = await window.resultDB.list();
+                if (list.some(x => x.b64 === rec.b64)) { await window.uiNotify(t('st.already-saved')); return true; }
                 if (list.length >= RS_MAX_RESULTS) { await window.uiNotify(t('err.rs-limit')); return false; }
                 const id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
                 try {
@@ -1137,7 +1150,7 @@
                 document.dispatchEvent(new CustomEvent('ams-results-changed'));
                 await window.uiNotify(t('st.saved'));
                 return true;
-            };
+            });
             window.getActiveVehicle = async function () {
                 const list = await window.vehicleDB.list();
                 if (!list.length) return null;
@@ -1179,7 +1192,7 @@
                         box.classList.add('has-image');
                         if (ph) ph.classList.add('hidden');
                         if (!grid) { grid = document.createElement('div'); grid.className = 'thumb-grid'; box.insertBefore(grid, fileInput); }
-                        grid.innerHTML = photos.map((p, i) => `<img src="${p.dataUrl}" alt="${i + 1}">`).join('');
+                        grid.innerHTML = photos.map((p, i) => `<div class="thumb"><img src="${p.dataUrl}" alt="${i + 1}"><button type="button" class="rm" data-gr-rm="${i}" data-i18n-aria="gr.photo-rm" aria-label="${window.escHtml(t('gr.photo-rm'))}"><span><i class="fas fa-xmark"></i></span></button></div>`).join('');
                     }
                     countEl.textContent = `${photos.length}/${GR_MAX_PHOTOS}`;
                     clearBtn.classList.toggle('hidden', photos.length === 0);
@@ -1197,6 +1210,11 @@
                     renderBox();
                 });
                 clearBtn.addEventListener('click', () => { photos = []; renderBox(); });
+                box.addEventListener('click', (e) => {
+                    const rm = e.target.closest('[data-gr-rm]'); if (!rm) return;
+                    e.preventDefault(); e.stopPropagation();
+                    photos.splice(Number(rm.dataset.grRm), 1); renderBox();
+                });
                 typeGroup.addEventListener('click', (e) => {
                     const btn = e.target.closest('.option-btn'); if (!btn) return;
                     typeGroup.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
@@ -1206,14 +1224,15 @@
 
                 saveBtn.addEventListener('click', async () => {
                     if (busy) return;
-                    if (!photos.length) { await window.uiNotify(t('err.gr-no-photo')); return; }
-                    const name = nameInput.value.trim();
-                    if (!name) { await window.uiNotify(t('err.gr-no-name')); return; }
-                    const list = await window.vehicleDB.list();
-                    if (list.length >= GR_MAX_VEHICLES) { await window.uiNotify(t('err.gr-limit')); return; }
                     busy = true;
-                    const id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+                    let id;
                     try {
+                        if (!photos.length) { await window.uiNotify(t('err.gr-no-photo')); return; }
+                        const name = nameInput.value.trim();
+                        if (!name) { await window.uiNotify(t('err.gr-no-name')); return; }
+                        const list = await window.vehicleDB.list();
+                        if (list.length >= GR_MAX_VEHICLES) { await window.uiNotify(t('err.gr-limit')); return; }
+                        id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
                         await window.vehicleDB.put({ id, name, type: selType, notes: notesInput.value.trim(), photos: photos.map(p => p.b64), createdAt: Date.now() });
                     } catch (e) {
                         window.logDebug('gr-save', e);
@@ -2716,8 +2735,14 @@
             });
 
             // ==================== VERSI + WHAT'S NEW + DEBUG PANEL ====================
-            window.APP_VERSION = '1.5.7';
+            window.APP_VERSION = '1.5.8';
             window.CHANGELOG = [
+                { version: '1.5.8', date: '8 Des 2026', changes: [
+                    { id: 'Garasi: tiap foto kendaraan punya tombol ✕ untuk menghapus foto yang salah pilih satu per satu (dulu harus hapus semua foto lalu upload ulang)',
+                      en: 'Garage: each vehicle photo now has an ✕ button to remove a wrong photo one at a time (you used to clear all photos and upload again)' },
+                    { id: 'Tombol Simpan yang tertekan dua kali cepat tidak lagi menyimpan hasil atau kendaraan dobel',
+                      en: 'Tapping Save twice quickly no longer saves a result or vehicle twice' }
+                ] },
                 { version: '1.5.7', date: '1 Des 2026', changes: [
                     { id: 'Prompt Video: saat ganti gerakan kamera, teks yang tampil selalu milik gerakan yang dipilih (dulu prompt gerakan sebelumnya masih tertinggal dan bisa tersalin). Prompt yang sudah pernah dibuat langsung muncul lagi saat dibuka ulang',
                       en: 'Video Prompt: when you switch camera motion, the text shown always belongs to the selected motion (the previous motion\'s prompt used to stay on screen and could be copied by mistake). Prompts you already created reappear right away when reopened' },
